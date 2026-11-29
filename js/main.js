@@ -60,6 +60,11 @@
 	burger?.addEventListener('click', () => {
 		setBurger(!document.body.classList.contains('nav-open'));
 	});
+
+	// ob povečanju okna na namizno širino zapri mobilni meni
+	window.matchMedia('(min-width: 1001px)').addEventListener('change', (e) => {
+		if (e.matches) setBurger(false);
+	});
 })();
 
 // ---------- Hero drsnik ----------
@@ -75,7 +80,12 @@
 		current = (index + slides.length) % slides.length;
 		slides.forEach((s, i) => {
 			s.classList.toggle('active', i === current);
-			s.setAttribute('aria-hidden', String(i !== current));
+			// skriti diapozitivi naj ne prejemajo fokusa (Tab)
+			s.inert = i !== current;
+			// sliko naslednjega diapozitiva naloži vnaprej
+			if (i === (current + 1) % slides.length) {
+				s.querySelector('img')?.removeAttribute('loading');
+			}
 		});
 		restart();
 	}
