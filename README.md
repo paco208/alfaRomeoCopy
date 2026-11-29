@@ -42,6 +42,10 @@ Točke za oba znaka so prebrane iz GIMP-a (orodje *Poti*).
 
 Trenutni znak: `gimp/znak-poti.svg` – 7 poti, 220 Bezierjevih krivulj (`bezierCurveTo`). Original: `img/alfa-romeo-original.png`.
 
+Skripta zapiše tudi `favicon.svg` (ikona v zavihku). Za brskalnike brez podpore SVG ikon sta zraven
+`favicon-32.png` in `apple-touch-icon.png` (180 × 180, temno ozadje) – če znak spremeniš, ju ponovno izvozi
+(npr. odpri `favicon.svg` v GIMP-u v velikosti 32 oz. 180 px → *Izvozi kot*).
+
 GIMP 3 shrani ime poti v `<title>`, starejši GIMP pa v `id` – skripta prebere oboje.
 
 ## Zagon
