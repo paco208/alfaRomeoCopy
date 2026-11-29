@@ -118,10 +118,19 @@
 		return card ? card.offsetWidth + gap : 300;
 	}
 
+	const bar = document.getElementById('modelsBar');
+
 	function update() {
 		const max = track.scrollWidth - track.clientWidth - 2;
 		prev.disabled = track.scrollLeft <= 2;
 		next.disabled = track.scrollLeft >= max;
+		// progresna črta: širina = viden del, položaj = koliko smo pomaknili
+		if (bar) {
+			const vidno = track.clientWidth / track.scrollWidth;
+			const pomik = max > 0 ? track.scrollLeft / max : 0;
+			bar.style.width = vidno * 100 + '%';
+			bar.style.left = pomik * (1 - vidno) * 100 + '%';
+		}
 	}
 
 	prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
