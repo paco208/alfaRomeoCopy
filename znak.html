@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="sl">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Izdelava znaka Alfa Romeo z Bezierjevimi krivuljami – canvas bezierCurveTo in SVG.">
+		<title>Znak Alfa Romeo – Bezierjeve krivulje</title>
+		<link rel="stylesheet" href="css/style.css">
+		<link rel="stylesheet" href="css/znak.css">
+	</head>
+	<body class="page-znak">
+		<header class="topbar topbar--solid" id="topbar">
+			<div class="nav-inner">
+				<button class="burger" id="burger" type="button" aria-label="Odpri meni" aria-expanded="false" aria-controls="mainNav">
+					<span></span><span></span><span></span>
+				</button>
+
+				<nav class="main-nav" id="mainNav" aria-label="Glavna navigacija">
+					<ul class="nav-list">
+					<li class="nav-item nav-item--mega">
+						<button class="nav-btn" type="button" aria-expanded="false" aria-controls="megaModeli">Modeli</button>
+						<div class="dropdown mega" id="megaModeli">
+							<div class="mega-grid">
+								<article class="mega-model">
+									<h3>JUNIOR IBRIDA</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/alfa-romeo-junior-ibrida" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/junior/v2/AR-Home-Trim-Figurini-Alfaromeojunior-MHEV.png" alt="Junior Ibrida" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/alfa-romeo-junior-ibrida">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=Junior%20Ibrida">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>JUNIOR ELETTRICA</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/alfa-romeo-junior-elettrica" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/junior/v2/AR-Home-Trim-Figurini-Alfaromeojunior-BEV.png" alt="Junior Elettrica" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/alfa-romeo-junior-elettrica">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=Junior%20Elettrica">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>TONALE HIBRID IN DIZEL</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/alfa-romeo-tonale" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/tonale-slike/Tonale_MCA_Speciale_Sport_Ibrida_MICO.png" alt="Tonale Hibrid In Dizel" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/alfa-romeo-tonale">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=tonale">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>TONALE HIBRID PLUG-IN</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/tonale-plug-in-hybrid" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/tonale-slike/Tonale_MCA_Speciale_Sport_Plug_In_MICO.png" alt="Tonale Hibrid Plug-In" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/tonale-plug-in-hybrid">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=tonale">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>STELVIO</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/stelvio" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/homepage/AR-Home-Trim-Figurini-Stelvio-MCA-Veloce.png" alt="Stelvio" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/stelvio">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=stelvio">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>STELVIO QUADRIFOGLIO</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/quadrifoglio/stelvio-quadrifoglio" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/homepage/AR-Home-Trim-Figurini-Stelvio-QV-MCA.png" alt="Stelvio Quadrifoglio" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/quadrifoglio/stelvio-quadrifoglio">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=stelvio%20quadrifoglio">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>GIULIA</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/giulia" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/hr/homepage/AR-Home-Trim-Figurini-Giulia-MCA-Veloce.png" alt="Giulia" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/giulia">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=giulia">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>GIULIA QUADRIFOGLIO</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/quadrifoglio/giulia-quadrifoglio" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/homepage/AR-Home-Trim-Figurini-Giulia-QV-MCA.png" alt="Giulia Quadrifoglio" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/quadrifoglio/giulia-quadrifoglio">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=giulia">Pridobite ponudbo</a>
+								</article>
+							</div>
+						</div>
+					</li>
+					<li class="nav-item">
+						<button class="nav-btn" type="button" aria-expanded="false" aria-controls="ddNakup">Nakup</button>
+						<div class="dropdown" id="ddNakup">
+							<ul>
+							<li><a href="https://www.alfaromeo.si/nakup/fizicne-osebe">Fizične osebe</a></li>
+							<li><a href="https://www.alfaromeo.si/nakup/podjetja">Podjetja</a></li>
+							<li><a href="https://www.alfaromeo.si/ceniki">Ceniki</a></li>
+							<li><a href="https://www.alfaromeo.si/vozila-na-zalogi">Vozila</a></li>
+							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<button class="nav-btn" type="button" aria-expanded="false" aria-controls="ddLastniki">Lastniki</button>
+						<div class="dropdown" id="ddLastniki">
+							<ul>
+							<li><a href="https://www.alfaromeo.si/promo">Akcijska ponudba</a></li>
+							<li><a href="https://www.alfaromeo.si/asistenca">Asistenca</a></li>
+							<li><a href="https://www.alfaromeo.si/originalni-dodatki">Originalni dodatki</a></li>
+							<li><a href="https://www.alfaromeo.si/moja-alfa-romeo">Moja Alfa Romeo</a></li>
+							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<button class="nav-btn" type="button" aria-expanded="false" aria-controls="ddSvet">Alfa Svet</button>
+						<div class="dropdown" id="ddSvet">
+							<ul>
+							<li><a href="https://www.alfaromeo.si/svet-alfa-romeo">Svet Alfa Romeo</a></li>
+							<li><a href="https://www.alfaromeo.si/e-novice">E-novice</a></li>
+							</ul>
+						</div>
+					</li>
+					</ul>
+				</nav>
+
+				<a class="brand" href="./" aria-label="Alfa Romeo – domov">
+					<!-- ZNAK-SVG:ZACETEK -->
+					<svg class="znak-svg" role="img" aria-label="Alfa Romeo" xmlns="http://www.w3.org/2000/svg" viewBox="36 36 408 408">
+						<path data-ime="obroc" fill="#ffffff" fill-rule="evenodd" d="M 240,40 C 350.46,40 440,129.54 440,240 C 440,350.46 350.46,440 240,440 C 129.54,440 40,350.46 40,240 C 40,129.54 129.54,40 240,40 Z M 240,62 C 338.31,62 418,141.69 418,240 C 418,338.31 338.31,418 240,418 C 141.69,418 62,338.31 62,240 C 62,141.69 141.69,62 240,62 Z"></path>
+					</svg>
+					<!-- ZNAK-SVG:KONEC -->
+				</a>
+			</div>
+		</header>
+
+		<main class="znak-main">
+			<section class="znak-intro">
+				<p class="eyebrow">Naloga · Bezierjeve krivulje</p>
+				<h1>Znak Alfa Romeo</h1>
+				<p>Znak je obrisan v programu <strong>GIMP</strong> z orodjem <em>Poti</em>, ki temelji na kubičnih Bezierjevih krivuljah. Iz izvožene poti so prebrane sidrne in kontrolne točke, ki jih uporabljata obe različici znaka spodaj: risanje na platno s funkcijo <code>bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)</code> in značka <code>&lt;svg&gt;</code>.</p>
+			</section>
+
+			<section class="znak-grid" aria-label="Primerjava znakov">
+				<figure class="znak-panel">
+					<div class="znak-stage">
+						<img id="original" src="img/alfa-romeo-original.png" data-rezerva="https://www.alfaromeo.si/content/dam/alfa/cross/integrations/header/logo-alfa-white.png" alt="Originalni znak Alfa Romeo">
+					</div>
+					<figcaption>
+						<h2>1 · Original</h2>
+						<p>Slika originalnega znaka (<code>img/alfa-romeo-original.png</code>), ki je bila naložena v GIMP in obrisana.</p>
+						<p class="opozorilo" id="originalOpozorilo" hidden>Lokalne slike ni – prikazana je slika z alfaromeo.si. Shrani jo kot <code>img/alfa-romeo-original.png</code>.</p>
+					</figcaption>
+				</figure>
+
+				<figure class="znak-panel">
+					<div class="znak-stage">
+						<canvas class="znak-canvas" role="img" id="znakCanvas" width="360" height="360" aria-label="Znak, narisan z bezierCurveTo"></canvas>
+					</div>
+					<figcaption>
+						<h2>2 · Canvas – <code>bezierCurveTo</code></h2>
+						<p>Funkcija <code>narisiZnak(ctx)</code> v <code>js/znak-canvas.js</code> riše samo z <code>moveTo</code> in <code>bezierCurveTo</code>.</p>
+						<label class="preklop"><input type="checkbox" id="pokaziTocke"> Prikaži sidrne in kontrolne točke</label>
+						<p class="stevec" id="stevec"></p>
+					</figcaption>
+				</figure>
+
+				<figure class="znak-panel">
+					<div class="znak-stage znak-stage--svg">
+						<!-- ZNAK-SVG:ZACETEK -->
+						<svg class="znak-svg" role="img" aria-label="Alfa Romeo" xmlns="http://www.w3.org/2000/svg" viewBox="36 36 408 408">
+							<path data-ime="obroc" fill="#ffffff" fill-rule="evenodd" d="M 240,40 C 350.46,40 440,129.54 440,240 C 440,350.46 350.46,440 240,440 C 129.54,440 40,350.46 40,240 C 40,129.54 129.54,40 240,40 Z M 240,62 C 338.31,62 418,141.69 418,240 C 418,338.31 338.31,418 240,418 C 141.69,418 62,338.31 62,240 C 62,141.69 141.69,62 240,62 Z"></path>
+						</svg>
+						<!-- ZNAK-SVG:KONEC -->
+					</div>
+					<figcaption>
+						<h2>3 · SVG – <code>&lt;svg&gt;</code></h2>
+						<p>Iste točke kot ukazi <code>M</code> (moveTo) in <code>C</code> (kubična Bezierjeva krivulja) v atributu <code>d</code> značke <code>&lt;path&gt;</code>.</p>
+					</figcaption>
+				</figure>
+			</section>
+
+			<section class="znak-postopek">
+				<h2>Postopek</h2>
+				<ol>
+					<li>Sliko originalnega znaka odpri v GIMP-u (<em>Datoteka → Odpri</em>).</li>
+					<li>Z orodjem <em>Poti</em> (tipka <kbd>B</kbd>) obkroži vsak del znaka. Klik doda sidrno točko, vlečenje iz nje pa ročici s kontrolnima točkama. Zanko zapreš s <kbd>Ctrl</kbd> + klikom na prvo točko.</li>
+					<li>Notranji obris (luknjo) dodaj v <strong>isto</strong> pot kot zunanji (<kbd>Shift</kbd> + klik začne nov del poti) – rišemo s pravilom <code>evenodd</code>.</li>
+					<li>Pot preimenuj tako, da ime vsebuje barvo, npr. <code>obroc #ffffff</code>.</li>
+					<li>V oknu <em>Poti</em>: desni klik → <em>Izvozi pot…</em> → <em>Izvozi vse poti iz te slike</em> → shrani kot <code>gimp/znak-poti.svg</code>.</li>
+					<li>Zaženi <code>node orodja/gimp-v-bezier.mjs gimp/znak-poti.svg</code> – skripta zapiše klice <code>bezierCurveTo</code> in posodobi značko <code>&lt;svg&gt;</code>.</li>
+				</ol>
+			</section>
+
+			<section class="znak-koda">
+				<div>
+					<h2>Koda – canvas</h2>
+					<pre><code id="kodaCanvas"></code></pre>
+				</div>
+				<div>
+					<h2>Koda – svg</h2>
+					<pre><code id="kodaSvg"></code></pre>
+				</div>
+			</section>
+
+			<p class="nazaj"><a class="btn btn-light" href="index.html">Nazaj na domačo stran</a></p>
+		</main>
+
+		<footer class="footer footer--mini">
+			<p class="school-note">Šolski projekt (ŠC Nova Gorica) – ni uradna stran znamke Alfa Romeo. Originalni znak: <a href="https://www.alfaromeo.si/">alfaromeo.si</a>.</p>
+		</footer>
+
+		<script src="js/znak-canvas.js"></script>
+		<script src="js/znak.js"></script>
+		<script src="js/main.js"></script>
+		<script src="js/znak-stran.js"></script>
+	</body>
+</html>
