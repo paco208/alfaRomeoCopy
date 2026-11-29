@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="sl">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Šolska kopija domače strani alfaromeo.si – znak narisan z Bezierjevimi krivuljami (canvas bezierCurveTo in SVG).">
+		<title>Alfa Romeo</title>
+		<link rel="stylesheet" href="css/style.css">
+	</head>
+	<body>
+		<header class="topbar" id="topbar">
+			<div class="nav-inner">
+				<button class="burger" id="burger" type="button" aria-label="Odpri meni" aria-expanded="false" aria-controls="mainNav">
+					<span></span><span></span><span></span>
+				</button>
+
+				<nav class="main-nav" id="mainNav" aria-label="Glavna navigacija">
+					<ul class="nav-list">
+					<li class="nav-item nav-item--mega">
+						<button class="nav-btn" type="button" aria-expanded="false" aria-controls="megaModeli">Modeli</button>
+						<div class="dropdown mega" id="megaModeli">
+							<div class="mega-grid">
+								<article class="mega-model">
+									<h3>JUNIOR IBRIDA</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/alfa-romeo-junior-ibrida" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/junior/v2/AR-Home-Trim-Figurini-Alfaromeojunior-MHEV.png" alt="Junior Ibrida" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/alfa-romeo-junior-ibrida">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=Junior%20Ibrida">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>JUNIOR ELETTRICA</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/alfa-romeo-junior-elettrica" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/junior/v2/AR-Home-Trim-Figurini-Alfaromeojunior-BEV.png" alt="Junior Elettrica" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/alfa-romeo-junior-elettrica">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=Junior%20Elettrica">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>TONALE HIBRID IN DIZEL</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/alfa-romeo-tonale" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/tonale-slike/Tonale_MCA_Speciale_Sport_Ibrida_MICO.png" alt="Tonale Hibrid In Dizel" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/alfa-romeo-tonale">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=tonale">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>TONALE HIBRID PLUG-IN</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/tonale-plug-in-hybrid" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/tonale-slike/Tonale_MCA_Speciale_Sport_Plug_In_MICO.png" alt="Tonale Hibrid Plug-In" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/tonale-plug-in-hybrid">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=tonale">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>STELVIO</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/stelvio" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/homepage/AR-Home-Trim-Figurini-Stelvio-MCA-Veloce.png" alt="Stelvio" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/stelvio">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=stelvio">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>STELVIO QUADRIFOGLIO</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/quadrifoglio/stelvio-quadrifoglio" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/homepage/AR-Home-Trim-Figurini-Stelvio-QV-MCA.png" alt="Stelvio Quadrifoglio" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/quadrifoglio/stelvio-quadrifoglio">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=stelvio%20quadrifoglio">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>GIULIA</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/giulia" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/hr/homepage/AR-Home-Trim-Figurini-Giulia-MCA-Veloce.png" alt="Giulia" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/giulia">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=giulia">Pridobite ponudbo</a>
+								</article>
+								<article class="mega-model">
+									<h3>GIULIA QUADRIFOGLIO</h3>
+									<a class="mega-model-img" href="https://www.alfaromeo.si/models/quadrifoglio/giulia-quadrifoglio" tabindex="-1"><img src="https://www.alfaromeo.si/content/dam/alfa/si/homepage/AR-Home-Trim-Figurini-Giulia-QV-MCA.png" alt="Giulia Quadrifoglio" loading="lazy"></a>
+									<a class="link-ul" href="https://www.alfaromeo.si/models/quadrifoglio/giulia-quadrifoglio">Odkrijte več</a>
+									<a class="link-ul" href="https://forms.alfaromeo-slo.si/ponudba?car=giulia">Pridobite ponudbo</a>
+								</article>
+							</div>
+						</div>
+					</li>
+					<li class="nav-item">
+						<button class="nav-btn" type="button" aria-expanded="false" aria-controls="ddNakup">Nakup</button>
+						<div class="dropdown" id="ddNakup">
+							<ul>
+							<li><a href="https://www.alfaromeo.si/nakup/fizicne-osebe">Fizične osebe</a></li>
+							<li><a href="https://www.alfaromeo.si/nakup/podjetja">Podjetja</a></li>
+							<li><a href="https://www.alfaromeo.si/ceniki">Ceniki</a></li>
+							<li><a href="https://www.alfaromeo.si/vozila-na-zalogi">Vozila</a></li>
+							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<button class="nav-btn" type="button" aria-expanded="false" aria-controls="ddLastniki">Lastniki</button>
+						<div class="dropdown" id="ddLastniki">
+							<ul>
+							<li><a href="https://www.alfaromeo.si/promo">Akcijska ponudba</a></li>
+							<li><a href="https://www.alfaromeo.si/asistenca">Asistenca</a></li>
+							<li><a href="https://www.alfaromeo.si/originalni-dodatki">Originalni dodatki</a></li>
+							<li><a href="https://www.alfaromeo.si/moja-alfa-romeo">Moja Alfa Romeo</a></li>
+							</ul>
+						</div>
+					</li>
+					<li class="nav-item">
+						<button class="nav-btn" type="button" aria-expanded="false" aria-controls="ddSvet">Alfa Svet</button>
+						<div class="dropdown" id="ddSvet">
+							<ul>
+							<li><a href="https://www.alfaromeo.si/svet-alfa-romeo">Svet Alfa Romeo</a></li>
+							<li><a href="https://www.alfaromeo.si/e-novice">E-novice</a></li>
+							</ul>
+						</div>
+					</li>
+					</ul>
+				</nav>
+
+				<a class="brand" href="./" aria-label="Alfa Romeo – domov">
+					<!-- ZNAK-SVG:ZACETEK -->
+					<svg class="znak-svg" role="img" aria-label="Alfa Romeo" xmlns="http://www.w3.org/2000/svg" viewBox="36 36 408 408">
+						<path data-ime="obroc" fill="#ffffff" fill-rule="evenodd" d="M 240,40 C 350.46,40 440,129.54 440,240 C 440,350.46 350.46,440 240,440 C 129.54,440 40,350.46 40,240 C 40,129.54 129.54,40 240,40 Z M 240,62 C 338.31,62 418,141.69 418,240 C 418,338.31 338.31,418 240,418 C 141.69,418 62,338.31 62,240 C 62,141.69 141.69,62 240,62 Z"></path>
+					</svg>
+					<!-- ZNAK-SVG:KONEC -->
+				</a>
+			</div>
+		</header>
+
+		<main>
+			<!-- ========== HERO DRSNIK ========== -->
+			<section class="hero" id="hero" aria-roledescription="drsnik" aria-label="Izpostavljeno">
+				<div class="slide active">
+					<img class="slide-img" src="https://www.alfaromeo.si/content/dam/alfa/si/milano/mobile.png" alt="Alfa Romeo Junior pred betonsko steno">
+					<div class="slide-content">
+						<h1 class="hero-title">Alfa Romeo Junior</h1>
+						<a class="btn btn-light hero-cta" href="https://www.alfaromeo.si/models/alfa-romeo-junior-ibrida">Odkrijte več</a>
+					</div>
+				</div>
+				<div class="slide slide--top">
+					<img class="slide-img" src="https://www.alfaromeo.si/content/dam/alfa/si/tonale-slike/AR-Tonale-PHEV-Model-Page-Trim.jpg" alt="Alfa Romeo Tonale">
+					<div class="slide-content">
+						<h2 class="hero-title hero-title--xl">Zapeljiva<br>ponudba</h2>
+						<a class="btn btn-light hero-cta" href="https://www.alfaromeo.si/promo/akcijska-ponudba-vozil">Odkrijte več</a>
+					</div>
+				</div>
+				<div class="slide slide--top slide--mono">
+					<img class="slide-img" src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/background/AR-Giulia-Model-Page-Trim-QV.jpg" alt="Alfa Romeo Giulia Quadrifoglio">
+					<div class="slide-content">
+						<h2 class="hero-title hero-title--xxl">Splača se<br>ostati zvest<br>originalu</h2>
+						<p class="hero-sub">Servisne storitve in<br>rezervni deli <mark>v akciji</mark></p>
+						<a class="btn btn-light hero-cta" href="https://www.alfaromeo.si/promo">Odkrijte več</a>
+					</div>
+				</div>
+
+				<div class="hero-arrows">
+					<button class="arrow arrow--prev" id="heroPrev" type="button" aria-label="Prejšnji">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
+					</button>
+					<button class="arrow arrow--next" id="heroNext" type="button" aria-label="Naslednji">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+					</button>
+				</div>
+			</section>
+
+			<!-- ========== MODELI ========== -->
+			<section class="models" aria-label="Modeli">
+				<div class="models-track" id="modelsTrack">
+					<article class="model-card">
+						<div class="model-visual">
+							<h3 class="model-title">JUNIOR<br>IBRIDA</h3>
+							<img class="model-bg" src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/background/AR-AlfaRomeoJunior_MHEV-Model-Page-Trim_02.png" alt="" loading="lazy">
+							<img class="model-car" src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/junior/v2/AR-Home-Trim-Figurini-Alfaromeojunior-MHEV.png" alt="Junior Ibrida" loading="lazy">
+						</div>
+						<div class="model-actions">
+							<a class="btn btn-light" href="https://forms.alfaromeo-slo.si/ponudba?car=Junior%20Ibrida">Pridobite ponudbo</a>
+							<a class="link-ul" href="https://www.alfaromeo.si/models/alfa-romeo-junior-ibrida">Odkrijte več</a>
+						</div>
+					</article>
+					<article class="model-card">
+						<div class="model-visual">
+							<h3 class="model-title">JUNIOR<br>ELETTRICA</h3>
+							<img class="model-bg" src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/background/AR-AlfaRomeoJunior_BEV-Model-Page-Trim.png" alt="" loading="lazy">
+							<img class="model-car" src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/junior/v2/AR-Home-Trim-Figurini-Alfaromeojunior-BEV.png" alt="Junior Elettrica" loading="lazy">
+						</div>
+						<div class="model-actions">
+							<a class="btn btn-light" href="https://forms.alfaromeo-slo.si/ponudba?car=Junior%20Elettrica">Pridobite ponudbo</a>
+							<a class="link-ul" href="https://www.alfaromeo.si/models/alfa-romeo-junior-elettrica">Odkrijte več</a>
+						</div>
+					</article>
+					<article class="model-card">
+						<div class="model-visual">
+							<h3 class="model-title">NOVI TONALE</h3>
+							<img class="model-bg" src="https://www.alfaromeo.si/content/dam/alfa/si/tonale-slike/nuova-tonale-diesel-dettaglio-griglia.jpg" alt="" loading="lazy">
+							<img class="model-car" src="https://www.alfaromeo.si/content/dam/alfa/si/tonale-slike/Tonale_MCA_Speciale_Sport_Ibrida_MICO.png" alt="Tonale Hibrid In Dizel" loading="lazy">
+						</div>
+						<div class="model-actions">
+							<a class="btn btn-light" href="https://forms.alfaromeo-slo.si/ponudba?car=tonale">Pridobite ponudbo</a>
+							<a class="link-ul" href="https://www.alfaromeo.si/models/alfa-romeo-tonale">Odkrijte več</a>
+						</div>
+					</article>
+					<article class="model-card">
+						<div class="model-visual">
+							<h3 class="model-title">NOVI TONALE<br>PRIKLJUČNI<br>HIBRID</h3>
+							<img class="model-bg" src="https://www.alfaromeo.si/content/dam/alfa/si/tonale-slike/AR-Tonale-PHEV-Model-Page-Trim.jpg" alt="" loading="lazy">
+							<img class="model-car" src="https://www.alfaromeo.si/content/dam/alfa/si/tonale-slike/Tonale_MCA_Speciale_Sport_Plug_In_MICO.png" alt="Tonale Hibrid Plug-In" loading="lazy">
+						</div>
+						<div class="model-actions">
+							<a class="btn btn-light" href="https://forms.alfaromeo-slo.si/ponudba?car=tonale">Pridobite ponudbo</a>
+							<a class="link-ul" href="https://www.alfaromeo.si/models/tonale-plug-in-hybrid">Odkrijte več</a>
+						</div>
+					</article>
+					<article class="model-card">
+						<div class="model-visual">
+							<h3 class="model-title">STELVIO</h3>
+							<img class="model-bg" src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/background/AR-Stelvio-Model-Page-Trim-Estrema.jpg" alt="" loading="lazy">
+							<img class="model-car" src="https://www.alfaromeo.si/content/dam/alfa/si/homepage/AR-Home-Trim-Figurini-Stelvio-MCA-Veloce.png" alt="Stelvio" loading="lazy">
+						</div>
+						<div class="model-actions">
+							<a class="btn btn-light" href="https://forms.alfaromeo-slo.si/ponudba?car=stelvio">Pridobite ponudbo</a>
+							<a class="link-ul" href="https://www.alfaromeo.si/models/stelvio">Odkrijte več</a>
+						</div>
+					</article>
+					<article class="model-card">
+						<div class="model-visual">
+							<h3 class="model-title">STELVIO<br>QUADRIFOGLIO</h3>
+							<img class="model-bg" src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/background/AR-Stelvio-Model-Page-Trim-QV.jpg" alt="" loading="lazy">
+							<img class="model-car" src="https://www.alfaromeo.si/content/dam/alfa/si/homepage/AR-Home-Trim-Figurini-Stelvio-QV-MCA.png" alt="Stelvio Quadrifoglio" loading="lazy">
+						</div>
+						<div class="model-actions">
+							<a class="btn btn-light" href="https://forms.alfaromeo-slo.si/ponudba?car=stelvio%20quadrifoglio">Pridobite ponudbo</a>
+							<a class="link-ul" href="https://www.alfaromeo.si/models/quadrifoglio/stelvio-quadrifoglio">Odkrijte več</a>
+						</div>
+					</article>
+					<article class="model-card">
+						<div class="model-visual">
+							<h3 class="model-title">GIULIA</h3>
+							<img class="model-bg" src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/background/AR-Giulia-Model-Page-Trim-Estrema.jpg" alt="" loading="lazy">
+							<img class="model-car" src="https://www.alfaromeo.si/content/dam/alfa/hr/homepage/AR-Home-Trim-Figurini-Giulia-MCA-Veloce.png" alt="Giulia" loading="lazy">
+						</div>
+						<div class="model-actions">
+							<a class="btn btn-light" href="https://forms.alfaromeo-slo.si/ponudba?car=giulia">Pridobite ponudbo</a>
+							<a class="link-ul" href="https://www.alfaromeo.si/models/giulia">Odkrijte več</a>
+						</div>
+					</article>
+					<article class="model-card">
+						<div class="model-visual">
+							<h3 class="model-title">GIULIA<br>QUADRIFOGLIO</h3>
+							<img class="model-bg" src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/background/AR-Giulia-Model-Page-Trim-QV.jpg" alt="" loading="lazy">
+							<img class="model-car" src="https://www.alfaromeo.si/content/dam/alfa/si/homepage/AR-Home-Trim-Figurini-Giulia-QV-MCA.png" alt="Giulia Quadrifoglio" loading="lazy">
+						</div>
+						<div class="model-actions">
+							<a class="btn btn-light" href="https://forms.alfaromeo-slo.si/ponudba?car=giulia">Pridobite ponudbo</a>
+							<a class="link-ul" href="https://www.alfaromeo.si/models/quadrifoglio/giulia-quadrifoglio">Odkrijte več</a>
+						</div>
+					</article>
+				</div>
+				<div class="models-arrows">
+					<button class="arrow" id="modelsPrev" type="button" aria-label="Prejšnji modeli">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg>
+					</button>
+					<button class="arrow" id="modelsNext" type="button" aria-label="Naslednji modeli">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg>
+					</button>
+				</div>
+			</section>
+
+			<!-- ========== KLIK STRAN ========== -->
+			<section class="click" aria-labelledby="clickTitle">
+				<h2 id="clickTitle">Vaša Alfa Romeo je samo klik stran</h2>
+				<div class="click-grid">
+					<article class="click-item">
+						<svg class="click-icon" viewBox="0 0 48 48" aria-hidden="true">
+							<path d="M12 5h17l8 8v13M37 37v6H12a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2"></path>
+							<path d="M17 15h11M17 21h14M17 27h8"></path>
+							<path d="m27 41 2-6 12-12 4 4-12 12z"></path>
+						</svg>
+						<h3>Izberite pooblaščenega prodajalca</h3>
+						<p>Izberite pooblaščenega prodajalca in se dogovorite za termin obiska.</p>
+						<a class="btn btn-light" href="https://www.alfaromeo.si/dealer-locator">Poiščite prodajalca</a>
+					</article>
+					<article class="click-item">
+						<svg class="click-icon" viewBox="0 0 48 48" aria-hidden="true">
+							<rect x="6" y="9" width="36" height="33" rx="2"></rect>
+							<path d="M6 17h36M15 5v8M33 5v8"></path>
+							<path class="dots" d="M14 24h.01M20 24h.01M26 24h.01M32 24h.01M14 30h.01M20 30h.01M26 30h.01M32 30h.01M14 36h.01M20 36h.01M26 36h.01"></path>
+						</svg>
+						<h3>Testna vožnja</h3>
+						<p>Dogovorite se za termin testne vožnje.</p>
+						<a class="btn btn-light" href="https://www.alfaromeo.si/testna-voznja">Prijava na testno vožnjo</a>
+					</article>
+					<article class="click-item">
+						<svg class="click-icon" viewBox="0 0 48 48" aria-hidden="true">
+							<path d="M7 33v-9l5-9a4 4 0 0 1 3.5-2h17a4 4 0 0 1 3.5 2l5 9v9z"></path>
+							<path d="M7 33v5h6v-5M35 33v5h6v-5M11 24h26M14 28h4M30 28h4M21 24l3 4 3-4"></path>
+						</svg>
+						<h3>Pustite se zapeljati</h3>
+						<p>Zapeljite se na testno vožnjo z izbranim vozilom in začutite kaj pomeni užitek v vožnji.</p>
+						<a class="btn btn-grey" href="https://www.alfaromeo.si/kontakt">Kontaktirajte nas</a>
+					</article>
+				</div>
+			</section>
+
+			<!-- ========== PLOŠČICE ========== -->
+			<section class="tiles" aria-label="Storitve">
+				<article class="tile">
+					<div class="tile-media tile-map">
+						<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+							<rect width="640" height="480" fill="#343744"></rect>
+							<path class="road" d="M-20 120 C 120 90 220 160 330 140 S 520 60 680 90"></path>
+							<path class="road" d="M60 -20 C 90 120 140 260 120 500"></path>
+							<path class="road" d="M260 -20 C 300 140 280 300 360 500"></path>
+							<path class="road" d="M-20 330 C 140 300 300 380 460 330 S 600 280 680 300"></path>
+							<path class="road road--thin" d="M480 -20 C 470 120 520 260 500 500"></path>
+							<path class="road road--thin" d="M-20 230 C 180 210 420 250 680 200"></path>
+							<path class="road road--thin" d="M180 -20 L 200 500"></path>
+							<path class="river" d="M-20 420 C 140 380 260 450 400 410 S 600 360 680 380"></path>
+							<text x="250" y="280" class="map-label">Ljubljana</text>
+							<path class="pin" d="M310 120c-14 0-24 10-24 24 0 18 24 42 24 42s24-24 24-42c0-14-10-24-24-24z"></path>
+							<circle cx="310" cy="144" r="8" fill="#343744"></circle>
+						</svg>
+					</div>
+					<h3>Poiščite pooblaščenega prodajalca</h3>
+					<p>Poiščite najbližje pooblaščene prodajalce in servisne delavnice.</p>
+					<a class="link-ul" href="https://www.alfaromeo.si/dealer-locator">Odkrijte več</a>
+				</article>
+				<article class="tile">
+					<div class="tile-media">
+						<img src="https://www.alfaromeo.si/content/dam/alfa/cross/homepage/trim/background/AR-Stelvio-Model-Page-Trim-Estrema.jpg" alt="" loading="lazy">
+					</div>
+					<h3>Finančne storitve</h3>
+					<p>Izberite med široko ponudbo finančnih in zavarovalnih produktov za zasebne in poslovne stranke.</p>
+					<a class="link-ul" href="https://www.alfaromeo.si/financiranje">Odkrijte več</a>
+				</article>
+			</section>
+		</main>
+
+		<!-- ========== NOGA ========== -->
+		<footer class="footer">
+			<div class="footer-top">
+				<a class="footer-logo" href="znak.html" title="Znak, narisan s canvas bezierCurveTo – poglej izdelavo">
+					<canvas class="znak-canvas" role="img" width="56" height="56" aria-label="Znak Alfa Romeo, narisan z bezierCurveTo"></canvas>
+				</a>
+				<div class="social">
+					<span>Sledite nam</span>
+					<a href="https://www.facebook.com/alfaromeoslovenia/" aria-label="Facebook">FB</a>
+					<a href="https://www.instagram.com/alfaromeo_slovenija" aria-label="Instagram">IG</a>
+					<a href="https://www.youtube.com/channel/UCG5sAUA4OzxjRZlSxLswpsg" aria-label="YouTube">YT</a>
+				</div>
+			</div>
+
+			<div class="support">
+				<div>
+					<h2>Predana ekipa za podporo</h2>
+					<p>Naša služba za pomoč strankam vam bo zagotovila vse potrebne informacije in pomoč. Brez oklevanja se pozanimajte o posebnih podrobnostih o naših vozilih, pošljite vprašanja ali podajte predloge za izboljšanje naših storitev.</p>
+				</div>
+				<div class="support-btns">
+					<a class="btn btn-red" href="tel:0803467">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"></path></svg>
+						0803467
+					</a>
+					<a class="btn btn-light" href="https://www.alfaromeo.si/kontakt">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h5M14 3l5 5v4M14 3v5h5M8 9h3M8 13h6M8 17h3"></path><path d="m14 21 .6-2.4 5-5 1.8 1.8-5 5z"></path></svg>
+						Kontakt
+					</a>
+				</div>
+			</div>
+
+			<div class="accordion">
+				<details>
+					<summary>Modeli</summary>
+					<ul>
+						<li><a href="https://www.alfaromeo.si/models/alfa-romeo-junior-ibrida">Junior Ibrida</a></li>
+						<li><a href="https://www.alfaromeo.si/models/alfa-romeo-junior-elettrica">Junior Elettrica</a></li>
+						<li><a href="https://www.alfaromeo.si/models/alfa-romeo-tonale">Tonale</a></li>
+						<li><a href="https://www.alfaromeo.si/models/tonale-plug-in-hybrid">Tonale priključni hibrid</a></li>
+						<li><a href="https://www.alfaromeo.si/models/stelvio">Stelvio</a></li>
+						<li><a href="https://www.alfaromeo.si/models/giulia">Giulia</a></li>
+					</ul>
+				</details>
+				<details>
+					<summary>Nakup</summary>
+					<ul>
+						<li><a href="https://www.alfaromeo.si/nakup/fizicne-osebe">Fizične osebe</a></li>
+						<li><a href="https://www.alfaromeo.si/nakup/podjetja">Podjetja</a></li>
+						<li><a href="https://www.alfaromeo.si/ceniki">Ceniki</a></li>
+						<li><a href="https://www.alfaromeo.si/vozila-na-zalogi">Vozila</a></li>
+					</ul>
+				</details>
+				<details>
+					<summary>Lastniki</summary>
+					<ul>
+						<li><a href="https://www.alfaromeo.si/promo">Akcijska ponudba</a></li>
+						<li><a href="https://www.alfaromeo.si/asistenca">Asistenca</a></li>
+						<li><a href="https://www.alfaromeo.si/originalni-dodatki">Originalni dodatki</a></li>
+						<li><a href="https://www.alfaromeo.si/moja-alfa-romeo">Moja Alfa Romeo</a></li>
+					</ul>
+				</details>
+				<details>
+					<summary>Alfa Svet</summary>
+					<ul>
+						<li><a href="https://www.alfaromeo.si/svet-alfa-romeo">Svet Alfa Romeo</a></li>
+						<li><a href="https://www.alfaromeo.si/e-novice">E-novice</a></li>
+					</ul>
+				</details>
+			</div>
+
+			<nav class="legal" aria-label="Pravne povezave">
+				<a href="https://www.alfaromeo.si/">Piškotki</a>
+				<a href="https://www.alfaromeo.si/izjava-o-varstvu-osebnih-podatkov">Izjava o varstvu osebnih podatkov</a>
+				<a href="https://www.alfaromeo.si/legal-notes">Pravna obvestila</a>
+				<a href="https://www.alfaromeo.si/copyright">Avtorske pravice</a>
+				<a href="https://www.alfaromeo.si/environmental-information">Okoljske informacije</a>
+				<a href="https://www.stellantis.com/en">Skupina Stellantis</a>
+				<a href="https://www.alfaromeo.si/akt-eu-o-podatkih">Akt EU o podatkih</a>
+			</nav>
+			<p class="colophon">©2025 Alfa Romeo All Rights Reserved</p>
+			<p class="co2">Ogljikov dioksid (CO2) je najpomembnejši toplogredni plin, ki povzroča globalno segrevanje. Emisije onesnaževal zunanjega zraka iz prometa pomembno prispevajo k poslabšanju kakovosti zunanjega zraka. Prispevajo zlasti k čezmerno povišanim koncentracijam prizemnega ozona, delcev PM10 in PM2,5 ter dušikovih oksidov. Podrobne okoljske informacije o novih avtomobilih najdete v priročniku o varčni porabi goriva, emisijah CO2 in emisijah onesnaževal zunanjega zraka, ki so na voljo <a href="https://www.alfaromeo.si/environmental-information"><strong>tukaj</strong></a>.</p>
+			<p class="school-note">Šolski projekt (ŠC Nova Gorica) – kopija domače strani <a href="https://www.alfaromeo.si/">alfaromeo.si</a>, ni uradna stran znamke. Znak je narisan z Bezierjevimi krivuljami: <a href="znak.html">poglej izdelavo znaka</a>.</p>
+		</footer>
+
+		<script src="js/znak-canvas.js"></script>
+		<script src="js/znak.js"></script>
+		<script src="js/main.js"></script>
+	</body>
+</html>

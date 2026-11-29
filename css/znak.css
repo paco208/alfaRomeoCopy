@@ -1,0 +1,203 @@
+/* ---------- Stran znak.html ---------- */
+.topbar--solid {
+	position: sticky;
+	top: 0;
+	background: var(--bg-dark);
+}
+
+.znak-main {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 60px 36px 40px;
+}
+
+.znak-intro {
+	max-width: 820px;
+}
+
+.eyebrow {
+	margin: 0 0 10px;
+	color: var(--muted);
+	font-family: var(--wide);
+	font-stretch: 125%;
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.znak-intro h1 {
+	font-size: clamp(32px, 4.4vw, 56px);
+	font-weight: 800;
+	text-transform: uppercase;
+}
+
+.znak-intro p {
+	color: #e3e4e9;
+	line-height: 1.75;
+}
+
+code,
+kbd {
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.08);
+	font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+	font-size: 0.88em;
+}
+
+kbd {
+	border: 1px solid var(--line);
+}
+
+.znak-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	margin: 48px 0 70px;
+}
+
+.znak-panel {
+	margin: 0;
+	padding: 18px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--bg-dark);
+}
+
+.znak-stage {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1;
+	padding: 24px;
+	border-radius: 6px;
+	background:
+		linear-gradient(45deg, #23252e 25%, transparent 25%, transparent 75%, #23252e 75%) 0 0 / 24px 24px,
+		linear-gradient(45deg, #23252e 25%, transparent 25%, transparent 75%, #23252e 75%) 12px 12px / 24px 24px,
+		#1a1c24;
+}
+
+.znak-stage img,
+.znak-stage canvas,
+.znak-stage .znak-svg {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.znak-panel figcaption h2 {
+	margin-top: 18px;
+	font-size: 17px;
+	font-weight: 600;
+}
+
+.znak-panel figcaption h2 code {
+	font-size: 0.85em;
+}
+
+.znak-panel figcaption p {
+	margin: 10px 0 0;
+	color: var(--muted);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.znak-panel .opozorilo {
+	color: #ffb4bb;
+}
+
+.preklop {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 14px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.preklop input {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--red);
+}
+
+.stevec {
+	font-variant-numeric: tabular-nums;
+}
+
+.znak-postopek {
+	max-width: 900px;
+	margin-bottom: 70px;
+}
+
+.znak-postopek h2,
+.znak-koda h2 {
+	margin-bottom: 18px;
+	font-size: 22px;
+	text-transform: uppercase;
+}
+
+.znak-postopek ol {
+	margin: 0;
+	padding-left: 22px;
+	line-height: 1.8;
+}
+
+.znak-postopek li {
+	margin-bottom: 8px;
+	padding-left: 6px;
+}
+
+.znak-koda {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 24px;
+	margin-bottom: 50px;
+}
+
+.znak-koda > div {
+	min-width: 0;
+}
+
+.znak-koda pre {
+	max-height: 420px;
+	margin: 0;
+	padding: 18px;
+	overflow: auto;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: #16181f;
+	font-size: 12.5px;
+	line-height: 1.55;
+	tab-size: 4;
+}
+
+.znak-koda pre code {
+	padding: 0;
+	background: none;
+	white-space: pre;
+}
+
+.nazaj {
+	text-align: center;
+}
+
+.footer--mini {
+	padding-top: 10px;
+	border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1000px) {
+	.znak-grid,
+	.znak-koda {
+		grid-template-columns: 1fr;
+	}
+
+	.znak-main {
+		padding: 40px 20px;
+	}
+
+	.znak-stage {
+		max-width: 420px;
+		margin: 0 auto;
+	}
+}
