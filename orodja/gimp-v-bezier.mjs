@@ -8,6 +8,7 @@
  *   1. js/znak-canvas.js  – funkcija narisiZnak(ctx), ki riše SAMO z
  *                           moveTo / bezierCurveTo / closePath
  *   2. <svg> značka       – vstavi se v index.html in znak.html
+ *   3. favicon.svg        – ikona strani v zavihku brskalnika
  *                           med oznaki <!-- ZNAK-SVG:ZACETEK --> in
  *                           <!-- ZNAK-SVG:KONEC -->
  *
@@ -296,6 +297,12 @@ ${potiSvg}
 ${z}</svg>`;
 }
 
+// favicon.svg – isti znak kot samostojna SVG datoteka (ikona v zavihku brskalnika)
+writeFileSync(
+	join(KOREN, 'favicon.svg'),
+	`<?xml version="1.0" encoding="UTF-8"?>\n${svgZnacka('').replace(' role="img" aria-label="Alfa Romeo"', '').replace(' class="znak-svg"', '')}\n`,
+);
+
 let posodobljene = 0;
 for (const ime of HTML_DATOTEKE) {
 	const pot = join(KOREN, ime);
@@ -321,4 +328,4 @@ for (const p of poti) {
 }
 console.log(`Skupaj bezierCurveTo klicev: ${steviloKrivulj}`);
 console.log(`Okvir (viewBox): ${okvir.x} ${okvir.y} ${okvir.w} ${okvir.h}`);
-console.log('Zapisano: js/znak-canvas.js' + (posodobljene ? ' + <svg> v HTML' : ''));
+console.log('Zapisano: js/znak-canvas.js, favicon.svg' + (posodobljene ? ' + <svg> v HTML' : ''));
