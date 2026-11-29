@@ -38,7 +38,9 @@ Točke za oba znaka so prebrane iz GIMP-a (orodje *Poti*).
    - `--obrni` – obrne vrstni red risanja, če spodnje poti prekrijejo zgornje
    - `--barva=#hex` – privzeta barva za poti brez barve v imenu
 
-Dokler znak ni obrisan, je v repozitoriju primer `gimp/primer-poti.svg` (obroč iz 8 Bezierjevih krivulj).
+Trenutni znak: `gimp/znak-poti.svg` – 7 poti, 220 Bezierjevih krivulj (`bezierCurveTo`). Original: `img/alfa-romeo-original.png`.
+
+GIMP 3 shrani ime poti v `<title>`, starejši GIMP pa v `id` – skripta prebere oboje.
 
 ## Zagon
 
