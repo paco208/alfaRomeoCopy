@@ -1,5 +1,7 @@
 # alfaRomeoCopy
 
+Link do strani: [https://paco208.github.io/alfaRomeoCopy/ ](https://paco208.github.io/alfaRomeoCopy/)
+
 Šolska kopija domače strani [alfaromeo.si](https://www.alfaromeo.si/) (HTML5, CSS, JavaScript).
 Znak Alfa Romeo je narisan z Bezierjevimi krivuljami na dva načina:
 
