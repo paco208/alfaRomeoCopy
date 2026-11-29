@@ -127,7 +127,11 @@
 			<!-- ========== HERO DRSNIK ========== -->
 			<section class="hero" id="hero" aria-roledescription="drsnik" aria-label="Izpostavljeno">
 				<div class="slide slide--junior active">
-					<img class="slide-img" src="https://www.alfaromeo.si/content/dam/alfa/si/milano/mobile.png" alt="Alfa Romeo Junior pred betonsko steno">
+					<picture>
+						<!-- na računalniku (≥ 992 px) velika slika, na telefonu mobile.png (768 × 888) -->
+						<source srcset="https://www.alfaromeo.si/content/dam/alfa/si/milano/mobile.png/jcr:content/renditions/desktop.png" media="(min-width: 992px)">
+						<img class="slide-img" src="https://www.alfaromeo.si/content/dam/alfa/si/milano/mobile.png" width="768" height="888" alt="Alfa Romeo Junior pred betonsko steno">
+					</picture>
 					<div class="slide-content">
 						<h1 class="hero-title">Alfa Romeo Junior</h1>
 						<a class="btn btn-light hero-cta" href="https://www.alfaromeo.si/models/alfa-romeo-junior-ibrida">Odkrijte več</a>
