@@ -60,11 +60,13 @@ function atribut(oznaka, ime) {
 }
 
 const poti = [];
-for (const m of svgBesedilo.matchAll(/<path\b[^>]*>/gis)) {
-	const oznaka = m[0];
+// <path .../>  ali  <path ...><title>ime</title></path>  (GIMP 3 shrani ime v <title>)
+for (const m of svgBesedilo.matchAll(/<path\b[^>]*?(?:\/>|>([\s\S]*?)<\/path>)/gi)) {
+	const oznaka = m[0].slice(0, m[0].indexOf('>') + 1);
 	const d = atribut(oznaka, 'd');
 	if (!d) continue;
-	const ime = atribut(oznaka, 'id') || `pot ${poti.length + 1}`;
+	const naslov = (m[1] || '').match(/<title>([\s\S]*?)<\/title>/i);
+	const ime = (naslov && naslov[1].trim()) || atribut(oznaka, 'id') || `pot ${poti.length + 1}`;
 	const barvaIzImena = ime.match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/i);
 	const fill = atribut(oznaka, 'fill');
 	const barva = barvaIzImena
@@ -179,7 +181,35 @@ function vKubicne(d) {
 	return ukazi;
 }
 
-for (const p of poti) p.ukazi = vKubicne(p.d);
+// odstrani krivulje ničelne dolžine in prazne podpoti (GIMP jih izvozi npr. za
+// točke brez obsega) – nič ne narišejo, le povečajo kodo
+function pocisti(ukazi) {
+	const izhod = [];
+	let x = 0, y = 0;
+	for (const u of ukazi) {
+		if (u[0] === 'M') { x = u[1]; y = u[2]; izhod.push(u); continue; }
+		if (u[0] === 'C') {
+			const enake = u.slice(1).every((v, k) => Math.abs(v - (k % 2 ? y : x)) < 0.005);
+			if (enake) continue;
+			x = u[5]; y = u[6];
+		}
+		izhod.push(u);
+	}
+	// podpot, ki ima samo M (in morda Z), zavrzi
+	const rezultat = [];
+	for (let i = 0; i < izhod.length; i++) {
+		const u = izhod[i];
+		if (u[0] === 'M') {
+			const nasl = izhod[i + 1];
+			if (!nasl || nasl[0] === 'M') continue;
+			if (nasl[0] === 'Z') { i++; continue; }
+		}
+		rezultat.push(u);
+	}
+	return rezultat;
+}
+
+for (const p of poti) p.ukazi = pocisti(vKubicne(p.d));
 
 // ---------- okvir (bounding box) vseh točk ----------
 let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
