@@ -1,6 +1,7 @@
 # alfaRomeoCopy
 
 Potek izdelave logota: [https://paco208.github.io/alfaRomeoCopy/znak.html](https://paco208.github.io/alfaRomeoCopy/znak.html) --glavno
+
 Link do strani: [https://paco208.github.io/alfaRomeoCopy/ ](https://paco208.github.io/alfaRomeoCopy/)
 
 Šolska kopija domače strani [alfaromeo.si](https://www.alfaromeo.si/) (HTML5, CSS, JavaScript).
